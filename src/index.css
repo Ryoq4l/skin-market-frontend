@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+.scroll-container {
+  overflow: hidden;
+  width: 100%;
+}
+
+.scroll-content {
+  display: flex;
+  white-space: nowrap;
+  transition: transform 0.3s ease; 
+}
+
+.group:hover .scroll-content {
+  animation: scroll-loop 8s linear infinite;
+  transition: none;
+}
+
+@keyframes scroll-loop {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.scroll-text {
+  flex-shrink: 0;
+  padding-right: 2rem; 
+}
