@@ -1,55 +1,52 @@
-# marketplace-web (фронтенд)
+# marketplace-web
 
-Веб-интерфейс маркетплейса скинов CS на React. Это **основной/актуальный** фронтенд (репозиторий `frontend/marketplace-web`).
+Веб-интерфейс маркетплейса скинов CS2 на React 19 + TypeScript + Vite 8 + Tailwind CSS 4.
 
-> В корне локальной папки `marketplace` есть ещё одна папка `marketplace-web` — более ранняя итерация (на axios, каталог-заглушка). Актуальный — этот.
-
-## Стек
-
-- React 19, TypeScript 6
-- Vite 8, Tailwind CSS 4
-- react-router-dom 7
-- axios (в зависимостях, но фактически используется `fetch`)
-
-## Страницы (маршруты)
+## Страницы
 
 | Маршрут | Страница | Описание |
 |---|---|---|
-| `/`, `/buy` | `CatalogPage` | Каталог скинов с бесконечным скроллом |
-| `/buy/:id` | `ProductPage` | Карточка товара + покупка |
-| `/sell` | `InventoryPage` | Инвентарь пользователя + кнопка «Sell» |
-| `/faq` | заглушка | Under construction |
+| `/`, `/buy` | `CatalogPage` | Каталог с фильтрами, сортировкой и бесконечным скроллом |
+| `/buy/:id` | `ProductPage` | Страница товара (открывается и по прямому URL) |
+| `/sell` | `InventoryPage` | Инвентарь пользователя с выбором и продажей предметов |
+| `/cart` | `CartPage` | Корзина и пакетное оформление заказа |
+| `/about` | `AboutPage` | Описание сервиса, механики и безопасности |
+| `/faq` | редирект | Перенаправляет на `/about` |
 
-## Взаимодействие с бэкендом
+## Возможности
 
-Vite-прокси (`vite.config.ts`) перенаправляет `/api` на Gateway:
+- Вход через Steam, профиль и баланс в шапке (пополнение/снятие).
+- Каталог: поиск, фильтры по оружию, редкости, цене и износу (двойной слайдер float + пресеты FN/MW/FT/WW/BS), сортировка Relevance / Newest / Price.
+- Карточки скинов с редкостью и степенью износа; клик открывает строгое модальное окно товара с покупкой и добавлением в корзину.
+- Инвентарь: мультивыбор, сортировка, продажа выбранных предметов системе.
+- История сделок в дропдауне под аватаром (Steam ID, список сделок, выход).
+- Тёмная графитово-бордовая тема, шрифт Roboto, каллиграфический логотип Great Vibes.
 
-```ts
-'/api': { target: 'http://localhost:8080', changeOrigin: true }
-```
+## Стек
 
-Вход через Steam — редирект на `http://localhost:8080/oauth2/authorization/steam` (см. `Header.tsx`).
+React 19, TypeScript 6, Vite 8, Tailwind CSS 4, react-router-dom 7, axios, `@fontsource-variable/roboto`, `@fontsource/great-vibes`.
 
-Используемые эндпоинты:
-- `GET /api/v1/items?page=&size=` — каталог (`CatalogPage`, `ProductPage`).
-- `GET /api/v1/inventory/my` — инвентарь (`InventoryPage`, с `credentials: include`).
-- `GET /api/v1/auth/me` — текущий пользователь (`useAuth`).
-- `GET /api/v1/wallets/user` — баланс (`walletService`).
-- `POST /api/v1/wallets/user/withdraw` — списание при покупке.
-- `POST /api/v1/wallets/user/deposit` — пополнение.
+## API
+
+Vite-прокси направляет `/api` на Gateway `http://localhost:8080`. Используются:
+
+- `GET /api/v1/items`, `GET /api/v1/items/{id}` — каталог и товар;
+- `GET /api/v1/inventory/my` — инвентарь;
+- `POST /api/v1/orders/buy`, `buy-multiple`, `sell`, `GET /api/v1/orders/history` — заказы и история сделок;
+- `GET /api/v1/wallets/user`, `POST /api/v1/wallets/user/deposit`, `withdraw` — баланс;
+- `GET /api/v1/auth/me`, `POST /api/v1/auth/logout` — сессия.
 
 ## Структура `src/`
 
 ```
-├── components/   # Card, Button, Header, TiltCard
-├── hooks/        # useAuth (auth + баланс), useInfiniteScroll
-├── map/          # ListingPropsMap, InventoryMapper (бэкенд → UI-пропсы)
-├── pages/        # CatalogPage, ProductPage, InventoryPage
-├── services/     # walletService (getWallet/withdraw/deposit)
-├── types/        # listing.ts (BackendListing, ListingCardProps)
-├── utils/        # rarityStyles.ts (цвета редкости)
-├── App.tsx       # маршруты
-└── main.tsx      # точка входа (BrowserRouter)
+├── api/         # axios, auth, catalog, inventory, orders, wallet, errors
+├── components/  # Header, Footer, Card, TiltCard, Button, DualRangeSlider,
+│                # PageBackground, ProductDetails, ProductModal
+├── hooks/       # useAuth, useCart, useInfiniteScroll, useProductModal
+├── map/         # ListingPropsMap, InventoryMapper
+├── pages/       # CatalogPage, ProductPage, InventoryPage, CartPage, AboutPage
+├── types/       # listing.ts
+└── utils/       # rarityStyles.ts, wear.ts
 ```
 
 ## Запуск
@@ -57,14 +54,6 @@ Vite-прокси (`vite.config.ts`) перенаправляет `/api` на Ga
 ```bash
 npm install
 npm run dev     # http://localhost:5173
+npm run build
+npm run lint
 ```
-
-Сборка: `npm run build`, превью — `npm run preview`, линт — `npm run lint`.
-
-## Особенности и TODO
-
-- `axios` объявлен в зависимостях, но код использует `fetch`.
-- `ProductPage` генерирует `float`, `patternNumber`, `sellerOnline` **рандомно** (заглушки), т.к. бэкенд их не отдаёт.
-- Покупка (`handleBuyNow`) — просто `withdraw` из кошелька; полноценный `order-service` (hold/reserve) не задействован.
-- Кнопка «Sell» в инвентаре — TODO (`POST /api/v1/inventory/{id}/sell`).
-- «Add to Cart» — TODO (корзина не реализована).
