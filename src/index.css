@@ -1,31 +1,104 @@
 @import "tailwindcss";
+@import "@fontsource-variable/roboto";
+@import "@fontsource/great-vibes";
 
-.scroll-container {
-  overflow: hidden;
+@theme {
+  --font-sans: "Roboto Variable", "Helvetica Neue", sans-serif;
+  --font-display: "Roboto Variable", "Helvetica Neue", sans-serif;
+  --font-logo: "Great Vibes", cursive;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+
+  ::selection {
+    background: #C3073F;
+    color: #fff;
+  }
+}
+
+.dual-range {
+  position: absolute;
+  inset: 0;
   width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  pointer-events: none;
+  outline: none;
 }
 
-.scroll-content {
-  display: flex;
-  white-space: nowrap;
-  transition: transform 0.3s ease; 
+.dual-range::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
 }
 
-.group:hover .scroll-content {
-  animation: scroll-loop 8s linear infinite;
-  transition: none;
+.dual-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  pointer-events: auto;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  margin-top: 4px;
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 50% 50%, #C3073F 0 2px, transparent 2.5px),
+    linear-gradient(180deg, #FFFFFF 0%, #D8D8DD 100%);
+  border: 2px solid rgba(26, 26, 29, 0.92);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  cursor: grab;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-@keyframes scroll-loop {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+.dual-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-.scroll-text {
-  flex-shrink: 0;
-  padding-right: 2rem; 
+.dual-range::-webkit-slider-thumb:active {
+  cursor: grabbing;
+}
+
+.dual-range::-moz-range-track {
+  height: 100%;
+  background: transparent;
+}
+
+.dual-range::-moz-range-thumb {
+  pointer-events: auto;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 50% 50%, #C3073F 0 2px, transparent 2.5px),
+    linear-gradient(180deg, #FFFFFF 0%, #D8D8DD 100%);
+  border: 2px solid rgba(26, 26, 29, 0.92);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  cursor: grab;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dual-range::-moz-range-thumb:hover {
+  transform: scale(1.12);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
