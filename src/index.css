@@ -1,11 +1,17 @@
 @import "tailwindcss";
 @import "@fontsource-variable/roboto";
-@import "@fontsource/great-vibes";
+@import "@fontsource-variable/bodoni-moda";
+
+@font-face {
+  font-family: "Circe Contrast";
+  src: local("Circe Contrast"), local("CirceContrast");
+  font-display: swap;
+}
 
 @theme {
   --font-sans: "Roboto Variable", "Helvetica Neue", sans-serif;
   --font-display: "Roboto Variable", "Helvetica Neue", sans-serif;
-  --font-logo: "Great Vibes", cursive;
+  --font-logo: "Circe Contrast", "Bodoni Moda Variable", Georgia, serif;
 }
 
 @layer base {

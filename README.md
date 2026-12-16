@@ -24,7 +24,7 @@
 
 ## Стек
 
-React 19, TypeScript 6, Vite 8, Tailwind CSS 4, react-router-dom 7, axios, `@fontsource-variable/roboto`, `@fontsource/great-vibes`.
+React 19, TypeScript 6, Vite 8, Tailwind CSS 4, react-router-dom 7, axios, `@fontsource-variable/roboto`, `@fontsource-variable/bodoni-moda` (фолбэк для логотипа; основной шрифт логотипа — Circe Contrast, если он установлен в системе).
 
 ## API
 
