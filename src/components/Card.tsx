@@ -57,11 +57,12 @@ export default function Card({
           </div>
         )}
 
-        <div className={`relative aspect-square overflow-hidden ${style.bgAccent}`}>
+        <div className={`skin-image-stage relative aspect-square overflow-hidden ${style.bgAccent}`}>
           <img
-            className="w-full h-full object-contain p-4"
+            className="skin-card-image relative z-10 w-full h-full object-contain p-4"
             src={image}
             alt={displayTitle}
+            draggable={false}
           />
         </div>
 
